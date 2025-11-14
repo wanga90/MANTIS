@@ -100,7 +100,7 @@ def _prepare_v2_plaintext(hotkey: str, payload_text: Optional[str], embeddings: 
     return obj
 
 
-def generate_v2(hotkey: str, lock_seconds: int, owner_pk_hex: str, payload_text: Optional[str], embeddings: List[List[float]]):
+def generate_v2(hotkey: str, lock_seconds: int = config.TLOCK_PROD_SUGGESTED_LOCK_SECONDS, owner_pk_hex: str = config.OWNER_HPKE_PUBLIC_KEY_HEX, payload_text: Optional[str] = None, embeddings: List[List[float]] = None):
     if not owner_pk_hex:
         raise ValueError("OWNER_HPKE_PUBLIC_KEY_HEX is required for v2 payloads")
     owner_pk = bytes.fromhex(owner_pk_hex)

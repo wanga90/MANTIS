@@ -49,10 +49,10 @@ The validator accepts only V2 JSON payloads. You can call the helper script or e
 **CLI helper (recommended)**
 
 ```bash
-python generate_and_encrypt.py --hotkey "$MY_HOTKEY" --lock-seconds 30 --out "$MY_HOTKEY"
+python generate_and_encrypt.py --hotkey "$MY_HOTKEY" --lock-seconds 3600 --out "$MY_HOTKEY"
 ```
 
-The script uses the owner public key and Drand parameters from `config.py`, targets a round roughly 30 seconds ahead, and writes a JSON payload whose filename matches your hotkey.
+The script uses the owner public key and Drand parameters from `config.py`, targets a round roughly 3600 seconds ahead, and writes a JSON payload whose filename matches your hotkey.
 
 **Inline Python example**
 
@@ -64,7 +64,7 @@ from config import OWNER_HPKE_PUBLIC_KEY_HEX
 embeddings = generate_multi_asset_embeddings()
 payload = generate_v2(
     hotkey=my_hotkey,
-    lock_seconds=30,
+    lock_seconds=3600,
     owner_pk_hex=OWNER_HPKE_PUBLIC_KEY_HEX,
     payload_text=None,
     embeddings=embeddings,
